@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5f0"><meta name="description" content="Thoughtful objects for the spaces we call home. Discover considered furniture, lighting, and everyday pieces at VELORA.">
+  <title>VELORA — Live beautifully</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="app" v-cloak @keydown.esc="selectedProduct=null;cartOpen=false">
+  <div class="announcement">A little more lovely, wherever you are <span>✳</span> Complimentary worldwide shipping over $150</div>
+  <header class="header">
+    <button class="icon-btn mobile-menu" aria-label="Open menu" @click="menuOpen = !menuOpen">☰</button>
+    <nav class="nav-left" :class="{'nav-open':menuOpen}"><a href="#shop" @click="activeCategory='ALL'">Shop</a><a href="#story">Our story</a><a href="#journal">Journal</a></nav>
+    <a class="wordmark" href="#top">VELORA<span>®</span></a>
+    <div class="nav-right"><button class="icon-btn search-toggle" aria-label="Search products" @click="searchOpen = !searchOpen">⌕</button><button class="bag-button" @click="cartOpen = true">Bag <span class="bag-count">{{ cartCount }}</span></button></div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img class="hero-photo" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90" alt="Warm, light-filled living room with thoughtful modern design">
+      <div class="hero-shade"></div>
+      <div class="hero-content"><div class="eyebrow light">A HOME, MORE YOURS</div><h1>Make room<br>for <em>feeling.</em></h1><p>Considered pieces for the everyday rituals that make a place feel like yours.</p><a class="button button-light" href="#shop">Discover the collection <span>↗</span></a></div>
+      <div class="hero-index"><span>01</span> / 04</div><div class="hero-caption">THE SLOW LIVING EDIT · SPRING / SUMMER</div>
+    </section>
+    <section class="promise-strip"><span>✳ Thoughtfully sourced</span><i></i><span>✳ Made to live with</span><i></i><span>✳ Delivered with care</span><i></i><span>✳ Loved worldwide</span></section>
+    <section class="collection section-wrap" id="shop">
+      <div class="section-heading"><div><div class="eyebrow">A FEW GOOD THINGS</div><h2>Find your <em>feel-good.</em></h2></div><p>Little details. Big difference.<br>Pieces picked for a life well lived.</p></div>
+      <div v-if="searchOpen" class="search-line"><input v-model="query" placeholder="What are you looking for?" aria-label="Search products"><button @click="query='';searchOpen=false">Close ×</button></div>
+      <div class="category-bar"><div class="categories"><button v-for="category in categories" :key="category" :class="{selected:activeCategory===category}" @click="activeCategory=category">{{ category === 'ALL' ? 'Everything' : category.toLowerCase() }}</button></div><span class="result-count">{{ filteredProducts.length }} pieces</span></div>
+      <div class="product-grid">
+        <article class="product-card" v-for="(product,index) in filteredProducts" :key="product.id">
+          <div class="product-image" @dblclick="openProduct(product)"><img :src="product.image" :alt="product.name" loading="lazy"><span v-if="product.badge" class="badge">{{ product.badge }}</span><button class="quick-view" @click.stop="openProduct(product)">View details <span>↗</span></button><button class="quick-add" :disabled="product.stockQuantity<1" @click.stop="addToCart(product)">{{ product.stockQuantity<1 ? 'Sold out' : 'Add to bag' }} <span>+</span></button><button class="like" :aria-label="'Save '+product.name" @click.stop="toggleWish(product.id)">{{ wishlist.includes(product.id) ? '♥' : '♡' }}</button></div>
+          <div class="product-meta"><div><span class="product-category">{{ product.category }}</span><h3>{{ product.name }}</h3><p>{{ product.description }}</p></div><span class="price">{{ money(product.priceCents) }}</span></div>
+        </article>
+        <div class="empty-state" v-if="!filteredProducts.length">Nothing here just yet. Try another search.</div>
+      </div>
+      <div class="center-link"><a href="#story">A little more about us <span>↗</span></a></div>
+    </section>
+    <section class="story-band" id="story"><div class="story-photo"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Sunlight falling across a considered, natural home"></div><div class="story-copy"><div class="eyebrow">THE VELORA WAY</div><h2>Good things<br>should <em>feel like</em><br>something.</h2><p>We believe the things you live with should earn their place. So we look for honest materials, thoughtful details, and a little bit of soul in every piece.</p><a href="#journal" class="text-link">Get to know us <span>↗</span></a><div class="scribble">made for<br>real life <span>♡</span></div></div></section>
+    <section class="newsletter" id="journal"><div class="eyebrow">A NOTE FROM US</div><h2>Good mail. <em>Good mood.</em></h2><p>Fresh finds, thoughtful reads, and the occasional little surprise.</p><form @submit.prevent="subscribe"><input v-model="newsletterEmail" type="email" placeholder="Your email address" required><button aria-label="Subscribe">Join us ↗</button></form><small v-if="subscribed">You're on the list. Look out for a little note from us.</small></section>
+  </main>
+  <footer><div class="footer-main"><a class="wordmark footer-mark" href="#top">VELORA<span>®</span></a><p>Thoughtful things for living beautifully.</p><div class="footer-links"><div><strong>Explore</strong><a href="#shop">Shop all</a><a href="#story">Our story</a><a href="#journal">Journal</a></div><div><strong>Here to help</strong><a href="mailto:hello@velora.com">Contact us</a><a href="#footer">Shipping & returns</a><a href="#footer">FAQs</a></div><div><strong>Find us</strong><a href="#footer">Instagram ↗</a><a href="#footer">Pinterest ↗</a></div></div></div><div class="footer-bottom" id="footer"><span>© 2025 VELORA STUDIO</span><span>Made for wherever you call home.</span><span>Privacy &nbsp; · &nbsp; Terms</span></div></footer>
+  <div class="overlay" v-if="cartOpen" @click.self="cartOpen=false"><aside class="cart-panel"><div class="cart-head"><h2>Your bag <span>({{ cartCount }})</span></h2><button class="close-btn" @click="cartOpen=false">×</button></div><div class="cart-items" v-if="cart.length"><div class="cart-item" v-for="item in cart" :key="item.id"><img :src="item.image" :alt="item.name"><div class="cart-detail"><span class="product-category">{{ item.category }}</span><strong>{{ item.name }}</strong><div class="quantity"><button @click="changeQuantity(item.id,-1)">−</button><span>{{ item.quantity }}</span><button @click="changeQuantity(item.id,1)">+</button><button class="remove" @click="removeItem(item.id)">Remove</button></div></div><span class="price">{{ money(item.priceCents*item.quantity) }}</span></div></div><div class="cart-empty" v-else><span>♡</span><h3>Your next favorite is waiting.</h3><p>Make yourself at home.</p><button class="button button-dark" @click="cartOpen=false">Explore the collection</button></div><div class="cart-footer" v-if="cart.length"><div class="subtotal"><span>Subtotal</span><strong>{{ money(subtotal) }}</strong></div><template v-if="!orderConfirmed"><p>Review your bag, then confirm the items to continue.</p><button class="checkout-button" @click="confirmOrder">Confirm items · {{ money(subtotal) }}</button></template><template v-else><p class="confirmed-note">Items confirmed. Complete payment to place your order. Stripe will collect your email, phone, and delivery address.</p><input v-model="checkoutEmail" class="email-input" type="email" placeholder="Email for your receipt (optional)" aria-label="Email for receipt"><label class="sms-consent"><input v-model="customerSmsOptIn" type="checkbox"> Text me an order confirmation at the mobile number I provide in Stripe Checkout. Message and data rates may apply.</label><button class="checkout-button" @click="checkout" :disabled="checking">{{ checking ? 'Opening secure checkout…' : 'Pay securely with Stripe ↗' }}</button><button class="edit-order" @click="orderConfirmed=false">Edit my bag</button></template><p class="secure-note">⌑ Secure checkout powered by Stripe</p><p class="checkout-error" v-if="checkoutError">{{ checkoutError }}</p></div></aside></div>
+  <div class="overlay detail-overlay" v-if="selectedProduct" @click.self="selectedProduct=null" @keydown.esc="selectedProduct=null"><section class="product-detail" role="dialog" aria-modal="true" :aria-label="selectedProduct.name"><button class="close-btn detail-close" aria-label="Close product details" @click="selectedProduct=null">×</button><img class="detail-image" :src="selectedProduct.image" :alt="selectedProduct.name"><div class="detail-copy"><span class="eyebrow">{{ selectedProduct.category }}</span><span class="badge detail-badge" v-if="selectedProduct.badge">{{ selectedProduct.badge }}</span><h2>{{ selectedProduct.name }}</h2><p class="detail-lead">{{ selectedProduct.description }}</p><p class="detail-description">{{ selectedProduct.details }}</p><div class="detail-price">{{ money(selectedProduct.priceCents) }}</div><p class="stock-note">{{ selectedProduct.stockQuantity>0 ? selectedProduct.stockQuantity+' available' : 'Currently sold out' }}</p><button class="checkout-button detail-add" :disabled="selectedProduct.stockQuantity<1" @click="addSelectedToCart">{{ selectedProduct.stockQuantity>0 ? 'Add to bag · '+money(selectedProduct.priceCents) : 'Sold out' }}</button><p class="secure-note">Complimentary shipping on orders over $150</p></div></section></div>
+  <div class="toast" v-if="toast">{{ toast }}</div>
+  <div class="success-pop" v-if="orderNotice"><button @click="orderNotice=''">×</button>{{ orderNotice }}</div>
+</div>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script><script src="/app.js"></script>
+</body></html>
