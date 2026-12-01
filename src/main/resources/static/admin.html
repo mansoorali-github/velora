@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+  <title>VELORA · Store desk</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-top"><a class="wordmark" href="/">VELORA<span>®</span></a><span>STORE DESK</span><button id="logout" class="plain-button" hidden>Sign out</button></header>
+  <main class="admin-wrap">
+    <section id="login-card" class="admin-card login-card"><div class="eyebrow">PRIVATE STORE TOOLS</div><h1>Welcome back.</h1><p>Enter your admin key to manage products and orders.</p><form id="login-form"><label>Admin key<input id="admin-token" type="password" autocomplete="current-password" required minlength="32"></label><button class="checkout-button">Open store desk</button></form><p id="login-error" class="admin-error"></p></section>
+    <section id="dashboard" hidden>
+      <div class="admin-heading"><div><div class="eyebrow">VELORA OPERATIONS</div><h1>Store desk.</h1></div><button id="refresh" class="plain-button">Refresh ↻</button></div>
+      <div id="admin-message" class="admin-message" hidden></div>
+      <section class="admin-card"><div class="admin-section-head"><div><div class="eyebrow">CATALOG & INVENTORY</div><h2>Products</h2></div><button id="new-product" class="button button-dark">Add product +</button></div>
+        <div class="admin-table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Live</th><th></th></tr></thead><tbody id="products-body"></tbody></table></div>
+        <form id="product-form" class="product-form" hidden>
+          <div class="admin-form-heading"><h3 id="form-title">Add a product</h3><button id="cancel-edit" type="button" class="plain-button">Cancel</button></div>
+          <div class="form-grid"><label>Product ID <input name="id" required pattern="[a-z0-9][a-z0-9-]{1,79}" maxlength="80" placeholder="linen-throw"></label><label>Name <input name="name" required maxlength="180"></label><label>Category <select name="category" required><option>FURNITURE</option><option>LIGHTING</option><option>OBJECTS</option><option>TEXTILES</option></select></label><label>Price (USD cents) <input name="priceCents" type="number" required min="1" max="100000000"></label><label>Stock <input name="stockQuantity" type="number" required min="0" max="100000"></label><label>Badge <input name="badge" maxlength="60" placeholder="New"></label><label class="wide">Short description <input name="description" required maxlength="300"></label><label class="wide">Product details <textarea name="details" required maxlength="1200" rows="3"></textarea></label><label class="wide">Image URL (images.unsplash.com) <input name="image" type="url" required maxlength="1000" placeholder="https://images.unsplash.com/..."></label><label class="check-label"><input name="active" type="checkbox" checked> Visible in storefront</label></div>
+          <button class="checkout-button">Save product</button>
+        </form>
+      </section>
+      <section class="admin-card"><div class="admin-section-head"><div><div class="eyebrow">PAYMENT & DELIVERY</div><h2>Orders <span id="order-count" class="count-pill">0</span></h2></div></div><div class="admin-table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Delivery</th><th>Update</th></tr></thead><tbody id="orders-body"></tbody></table></div><p class="admin-footnote">Orders include payment status and delivery details. Delivery status updates are saved to the database; shipped orders trigger a customer email when SMTP is configured.</p></section>
+    </section>
+  </main>
+  <script src="/admin.js"></script>
+</body>
+</html>

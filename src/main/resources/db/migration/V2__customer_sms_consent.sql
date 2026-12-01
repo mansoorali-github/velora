@@ -1,0 +1,1 @@
+ALTER TABLE orders ADD COLUMN customer_sms_opt_in BOOLEAN NOT NULL DEFAULT FALSE;
